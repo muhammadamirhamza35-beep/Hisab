@@ -184,6 +184,10 @@ header{padding:14px 18px 10px;gap:12px}
 #qPrev{margin-top:8px;background:var(--input);border-radius:16px;padding:0 12px}#qPrev:empty{display:none}#qPrev li{padding:9px 0}#qPrev .ico{width:34px;height:34px;font-size:16px;border-radius:11px}
 .sheet .chead{flex-direction:column;align-items:stretch;gap:10px}.seg.sw{max-width:100%}
 #wName{border:1.5px solid var(--line);margin-top:2px}#wName:focus{border-color:var(--brand)}
+.from{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px 6px;padding:2px 18px 4px}.from::-webkit-scrollbar{display:none}
+.from button{flex:0 0 auto;min-width:124px;text-align:left;border:1.5px solid var(--line);background:var(--input);color:var(--text);border-radius:16px;padding:10px 12px;font:inherit}
+.from button span{font-size:18px;display:block}.from button b{display:block;font-size:13px;font-weight:650;margin-top:2px;white-space:nowrap}.from button small{font-size:12px;color:var(--muted)}
+.from button.on{border-color:transparent;background:var(--hero);color:#fff;box-shadow:0 8px 18px var(--glow)}.from button.on small{color:rgba(255,255,255,.85)}
 /* welcome */
 .welcome{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
 .warc{position:absolute;border-radius:50%;-webkit-mask:radial-gradient(circle,transparent 57%,#000 58%);mask:radial-gradient(circle,transparent 57%,#000 58%)}
@@ -267,6 +271,7 @@ header{padding:14px 18px 10px;gap:12px}
     <div class="card" id="pkHistCard">
     <h2 data-i="pkHist"></h2>
     <ul id="pkList"></ul>
+    <label data-i="useOn" style="margin-top:14px"></label><div class="chips" id="pkUse"></div>
     <div style="display:flex;gap:18px"><button class="lnk" type="button" id="pkRen" style="color:var(--brand)" data-i="renPocket"></button><button class="lnk" type="button" id="pkDel" data-i="delPocket"></button></div>
   </div>
 
@@ -467,6 +472,23 @@ header{padding:14px 18px 10px;gap:12px}
 <!-- SETTINGS -->
 <section id="settings">
   <div class="sbar"><button class="back" type="button" data-go="more" aria-label="Back">‹</button><h1 data-i="settings"></h1></div>
+  <div class="card">
+    <h2 data-i="offDaysT"></h2>
+    <p class="muted" data-i="offDaysSub" style="margin-bottom:10px"></p>
+    <div class="chips" id="offDays"></div>
+  </div>
+  <div class="card">
+    <div class="chead"><h2 data-i="todayIs"></h2><b id="todayType"></b></div>
+    <button class="btn ghost" type="button" id="todayTog" style="margin-top:0"></button>
+  </div>
+  <div class="card">
+    <h2 data-i="govT"></h2>
+    <label class="chk2" style="margin-top:0"><input type="checkbox" id="useGov"><span data-i="govUse"></span></label>
+    <p class="muted" data-i="govNote" style="margin-top:8px"></p>
+    <ul id="holList" style="margin-top:6px"></ul>
+    <label data-i="addHol"></label>
+    <div class="row"><div style="flex:2"><input id="holDate" type="date"></div><div style="flex:1"><button class="btn" type="button" id="holAdd" style="margin:0;padding:11px" data-i="add"></button></div></div>
+  </div>
   <form class="card" id="fName" autocomplete="off">
     <h2 data-i="yourName"></h2>
     <div class="row"><div style="flex:2"><input id="setName" maxlength="24"></div><div style="flex:1"><button class="btn" style="margin:0;padding:11px" data-i="saveBtn"></button></div></div>
@@ -495,7 +517,9 @@ header{padding:14px 18px 10px;gap:12px}
 <div class="sheet-bg" id="sheetBg"></div>
 <div class="sheet" id="sheet">
   <div class="grab"></div>
-  <div class="chead"><h2 data-i="addExpense"></h2><div class="seg sw" id="sheetWal"></div></div>
+  <h2 data-i="addExpense" style="margin-bottom:10px"></h2>
+  <div class="lbl2" data-i="spendFrom" style="margin-bottom:8px"></div>
+  <div class="from" id="sheetWal"></div>
   <label data-i="oneLine"></label>
   <div class="qline"><input id="qLine" autocomplete="off"><button type="button" id="micBtn" aria-label="Voice">🎙️</button></div>
   <ul id="qPrev"></ul>
@@ -547,7 +571,7 @@ thisMonth:"This month",leftMonth:"Left from this month's income",history:"Monthl
 loan:"Loan",iOwe:"I have to pay back",owedMe:"Others owe me",loanNote:"Borrowed money is NOT counted as your money. It shows as \"Loan due\". When you pay some back, the due goes down and that amount is taken from \"Money left\". Money you lend is taken from \"Money left\" and added back when you get it back.",loanDue:"Loan due",
 addLoan:"Add a loan",loanType:"Type",person:"Person's name",dueDate:"Pay-back date (optional)",takenList:"Loans I took",givenList:"Loans I gave",closedList:"Settled loans",
 badName:"Enter the person's name.",payBack:"Pay back",gotBack:"Got back",paidOf:"Paid back {p} of {a}",gotOf:"Got back {p} of {a}",due:"Due {d}",overdue:"Overdue · was due {d}",settled:"Settled",
-homeLoan:"Loan: I owe {o} · Others owe me {r}",tooMuch:"Only {x} is left on this loan.",left:"left",last7:"Last 7 days",stats:"Stats",renPocket:"Rename",more:"More",oneLine:"Type it all in one line",orPick:"Or add one by one",qPh:"e.g. tea 20, rickshaw 50, lunch 180",addN:"Add {n} expenses · {x}",add1:"Add 1 expense · {x}",seeAll:"See all",spending:"Spending",week:"Week",month:"Month",year:"Year",used:"used",ringMsg:"{p}% of this month's income used",ringNo:"Add this month's income to see how much is used",safeShort:"{n} days left · limit {d}/day",allExp:"All expenses",
+homeLoan:"Loan: I owe {o} · Others owe me {r}",tooMuch:"Only {x} is left on this loan.",left:"left",last7:"Last 7 days",stats:"Stats",renPocket:"Rename",spendFrom:"Spend from",todayIs:"Today is",tHol:"Holiday",tWork:"Office day",makeOff:"Make today a holiday",makeWork:"Make today an office day",govT:"Government holidays",govUse:"Count Bangladesh government holidays as holidays",govNote:"Eid and other moon-based dates can move by a day. Remove or add a date below if your office is different.",addHol:"Add another holiday (e.g. office closed)",myHol:"My holiday",useOn:"Open this pocket first on",useWork:"Office days",useOff:"Holidays",useNone:"Never",offDaysT:"Weekly holidays",offDaysSub:"On these days your holiday pocket opens first. On other days your office pocket opens first. My money is always last.",more:"More",oneLine:"Type it all in one line",orPick:"Or add one by one",qPh:"e.g. tea 20, rickshaw 50, lunch 180",addN:"Add {n} expenses · {x}",add1:"Add 1 expense · {x}",seeAll:"See all",spending:"Spending",week:"Week",month:"Month",year:"Year",used:"used",ringMsg:"{p}% of this month's income used",ringNo:"Add this month's income to see how much is used",safeShort:"{n} days left · limit {d}/day",allExp:"All expenses",
 welcomeT:"Your money,\nclearly counted.",welcomeSub:"Hisab keeps every taka on your phone. Offline, private, yours.",nameQ:"What should we call you?",start:"Get started",gm:"Good morning,",ga:"Good afternoon,",ge:"Good evening,",settings:"Settings",yourName:"Your name",saveBtn:"Save",langT:"Language",themeT:"Theme",dark:"Dark",light:"Light",
 auto:"Auto add",autoSub:"These are added for you on their date, every month or every week. No typing needed.",newAuto:"New auto entry",aKind:"Type",aName:"Name (optional)",freq:"Repeats",monthly:"Every month",weekly:"Every week",onDay:"On",aNow:"Also add it now for this time",autoNone:"No auto entries yet.",everyMonth:"Every month · {d}",everyWeek:"Every {d}",autoDone:"Auto added: {x}",toPocket:"Pocket",noSpend:"No spending yet",kInc:"Income",kFix:"Fixed cost",kExp:"Expense",kFund:"Add to pocket",savedOk:"Saved",addedOk:"Added {x}",
 incomeSub:"Salary, side hustle, business",savingsSub:"Money put aside",needsSub:"Things to buy",autoSub2:"Salary, rent, budgets",aiTitleSub:"Smart tips from your data",settingsSub:"Name, language, backup",myMoney:"My money",newPocket:"New pocket",pocketName:"Pocket name (e.g. Office allowance)",create:"Create",addMoney:"Add money to {p}",fromMain:"Take this from my own money (\"My money\" balance goes down). Leave unticked if the money came from outside, e.g. from office.",added:"Added",pkLeft:"Left in {p}",pkHist:"Money added to this pocket",delPocket:"Delete this pocket",delPocketQ:"Delete this pocket? Its added money and expenses will be deleted too.",fromMainTag:"from my money",badPName:"Enter a name.",safeT:"Safe to spend today",daysLeft:"{n} days left this month",safeMsg:"Spent {s} today out of a daily limit of {d}.",safeOver:"You've gone {x} over today's limit of {d}. Spend less in the coming days.",safeNone:"No money left to spend this month.",
@@ -567,7 +591,7 @@ thisMonth:"এই মাস",leftMonth:"এই মাসের আয় থে�
 loan:"ধার",iOwe:"আমাকে ফেরত দিতে হবে",owedMe:"আমি পাবো",loanNote:"ধার নেওয়া টাকা আপনার নিজের টাকা হিসেবে ধরা হয় না, এটা \"ধার বাকি\" হিসেবে দেখায়। কিছু ফেরত দিলে ধার বাকি কমে, আর সেই টাকা \"বাকি টাকা\" থেকে কাটা যায়। ধার দেওয়া টাকা \"বাকি টাকা\" থেকে কাটা যায়, ফেরত পেলে আবার যোগ হয়।",loanDue:"ধার বাকি",
 addLoan:"ধার যোগ করুন",loanType:"ধরন",person:"ব্যক্তির নাম",dueDate:"ফেরতের তারিখ (ঐচ্ছিক)",takenList:"আমি যে ধার নিয়েছি",givenList:"আমি যে ধার দিয়েছি",closedList:"শোধ হয়ে যাওয়া ধার",
 badName:"ব্যক্তির নাম লিখুন।",payBack:"ফেরত দিলাম",gotBack:"ফেরত পেলাম",paidOf:"{a}-এর মধ্যে {p} ফেরত দিয়েছি",gotOf:"{a}-এর মধ্যে {p} ফেরত পেয়েছি",due:"ফেরত {d}",overdue:"সময় পার · ফেরতের তারিখ ছিল {d}",settled:"শোধ হয়েছে",
-homeLoan:"ধার: আমাকে দিতে হবে {o} · আমি পাবো {r}",tooMuch:"এই ধারে আর মাত্র {x} বাকি।",left:"বাকি",last7:"গত ৭ দিন",stats:"রিপোর্ট",renPocket:"নাম বদলান",more:"আরও",oneLine:"এক লাইনে সব লিখুন",orPick:"অথবা একটা একটা করে যোগ করুন",qPh:"যেমন: চা ২০, রিকশা ৫০, দুপুরের খাবার ১৮০",addN:"{n}টি খরচ যোগ করুন · {x}",add1:"১টি খরচ যোগ করুন · {x}",seeAll:"সব দেখুন",spending:"খরচ",week:"সপ্তাহ",month:"মাস",year:"বছর",used:"খরচ",ringMsg:"এই মাসের আয়ের {p}% খরচ হয়েছে",ringNo:"কতটা খরচ হলো দেখতে এই মাসের আয় যোগ করুন",safeShort:"{n} দিন বাকি · দৈনিক সীমা {d}",allExp:"সব খরচ",
+homeLoan:"ধার: আমাকে দিতে হবে {o} · আমি পাবো {r}",tooMuch:"এই ধারে আর মাত্র {x} বাকি।",left:"বাকি",last7:"গত ৭ দিন",stats:"রিপোর্ট",renPocket:"নাম বদলান",spendFrom:"কোথা থেকে খরচ হবে?",todayIs:"আজকের দিন",tHol:"ছুটির দিন",tWork:"অফিসের দিন",makeOff:"আজকে ছুটি করুন",makeWork:"আজকে অফিসের দিন করুন",govT:"সরকারি ছুটি",govUse:"বাংলাদেশের সরকারি ছুটিকেও ছুটির দিন ধরুন",govNote:"ঈদসহ চাঁদ দেখার উপর নির্ভর করা ছুটি এক দিন এদিক-ওদিক হতে পারে। আপনার অফিসে আলাদা হলে নিচে তারিখ বাদ দিন বা যোগ করুন।",addHol:"আরও ছুটির দিন যোগ করুন (যেমন অফিস বন্ধ)",myHol:"আমার ছুটি",useOn:"কোন দিন এই পকেট আগে খুলবে",useWork:"অফিসের দিন",useOff:"ছুটির দিন",useNone:"কখনো না",offDaysT:"সাপ্তাহিক ছুটির দিন",offDaysSub:"এই দিনগুলোতে ছুটির পকেট আগে খুলবে। বাকি দিনে অফিসের পকেট আগে খুলবে। আমার টাকা সবসময় শেষে থাকবে।",more:"আরও",oneLine:"এক লাইনে সব লিখুন",orPick:"অথবা একটা একটা করে যোগ করুন",qPh:"যেমন: চা ২০, রিকশা ৫০, দুপুরের খাবার ১৮০",addN:"{n}টি খরচ যোগ করুন · {x}",add1:"১টি খরচ যোগ করুন · {x}",seeAll:"সব দেখুন",spending:"খরচ",week:"সপ্তাহ",month:"মাস",year:"বছর",used:"খরচ",ringMsg:"এই মাসের আয়ের {p}% খরচ হয়েছে",ringNo:"কতটা খরচ হলো দেখতে এই মাসের আয় যোগ করুন",safeShort:"{n} দিন বাকি · দৈনিক সীমা {d}",allExp:"সব খরচ",
 welcomeT:"আপনার টাকা,\nপরিষ্কার হিসাব।",welcomeSub:"হিসাব আপনার প্রতিটা টাকা ফোনেই রাখে। অফলাইনে, গোপনে, শুধু আপনার।",nameQ:"আপনাকে কী নামে ডাকব?",start:"শুরু করুন",gm:"শুভ সকাল,",ga:"শুভ দুপুর,",ge:"শুভ সন্ধ্যা,",settings:"সেটিংস",yourName:"আপনার নাম",saveBtn:"সেভ",langT:"ভাষা",themeT:"থিম",dark:"ডার্ক",light:"লাইট",
 auto:"অটো যোগ",autoSub:"এগুলো নির্দিষ্ট তারিখে নিজে থেকেই যোগ হবে, প্রতি মাসে বা প্রতি সপ্তাহে। হাতে লিখতে হবে না।",newAuto:"নতুন অটো এন্ট্রি",aKind:"ধরন",aName:"নাম (ঐচ্ছিক)",freq:"কতদিন পরপর",monthly:"প্রতি মাসে",weekly:"প্রতি সপ্তাহে",onDay:"কোন দিন",aNow:"এবারেরটাও এখনই যোগ করুন",autoNone:"এখনো কোনো অটো এন্ট্রি নেই।",everyMonth:"প্রতি মাসে · {d}",everyWeek:"প্রতি {d}",autoDone:"নিজে থেকে যোগ হয়েছে: {x}",toPocket:"পকেট",noSpend:"এখনো কোনো খরচ নেই",kInc:"আয়",kFix:"স্থায়ী খরচ",kExp:"খরচ",kFund:"পকেটে টাকা",savedOk:"সেভ হয়েছে",addedOk:"যোগ হয়েছে {x}",
 incomeSub:"বেতন, সাইড ইনকাম, ব্যবসা",savingsSub:"জমিয়ে রাখা টাকা",needsSub:"যা কিনতে হবে",autoSub2:"বেতন, ভাড়া, বাজেট",aiTitleSub:"আপনার হিসাব থেকে পরামর্শ",settingsSub:"নাম, ভাষা, ব্যাকআপ",myMoney:"আমার টাকা",newPocket:"নতুন পকেট",pocketName:"পকেটের নাম (যেমন অফিস অ্যালাউন্স)",create:"তৈরি করুন",addMoney:"{p}-এ টাকা যোগ করুন",fromMain:"আমার নিজের টাকা থেকে নেব (\"আমার টাকা\"-র ব্যালান্স কমবে)। টাকা বাইরে থেকে এলে, যেমন অফিস থেকে, টিক দেবেন না।",added:"যোগ হয়েছে",pkLeft:"{p}-এ বাকি",pkHist:"এই পকেটে যোগ করা টাকা",delPocket:"এই পকেট মুছুন",delPocketQ:"এই পকেট মুছবেন? এর যোগ করা টাকা আর খরচও মুছে যাবে।",fromMainTag:"আমার টাকা থেকে",badPName:"নাম লিখুন।",safeT:"আজ নিশ্চিন্তে খরচ করতে পারেন",daysLeft:"মাসের {n} দিন বাকি",safeMsg:"দৈনিক সীমা {d}-এর মধ্যে আজ {s} খরচ হয়েছে।",safeOver:"আজকের সীমা {d} থেকে {x} বেশি খরচ হয়েছে। সামনের দিনগুলোতে কম খরচ করুন।",safeNone:"এই মাসে খরচ করার মতো টাকা বাকি নেই।",
@@ -587,12 +611,15 @@ var LTYPE=[["take","I borrowed (took a loan)","আমি ধার নিয়�
 var FIX=[["rent","Home rent","বাসা ভাড়া","#6366f1","🏠"],["fare","Fare / transport","যাতায়াত ভাড়া","#3b82f6","🚌"],["other","Other fixed cost","অন্যান্য স্থায়ী খরচ","#64748b","📌"]];
 
 /* ---------- Storage ---------- */
-function def(){return{exp:[],inc:[],fix:[],sav:[],need:[],loan:[],pfund:[],auto:[],lcr:"w",wal:"main",lang:"en",
+function def(){return{exp:[],inc:[],fix:[],sav:[],need:[],loan:[],pfund:[],auto:[],lcr:"w",offDays:[5,6],hol:{add:[],rm:[]},wal:"main",lang:"en",
   theme:(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}}
 var S;
 try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){S=def()}
 if(!S.ui6){S.ui6=1;S.theme="dark"}
 if(!S.pockets){var bn0=S.lang==="bn";S.pockets=[{id:"office",name:bn0?"অফিস অ্যালাউন্স":"Office allowance",icon:"💼"},{id:"holiday",name:bn0?"ছুটির দিনের বাজেট":"Holiday budget",icon:"🌴"}]}
+if(!S.offDays)S.offDays=[5,6];
+if(!S.hol)S.hol={add:[],rm:[]};
+if(!S.mig9){S.mig9=1;S.pockets.forEach(function(p){if(p.use==null)p.use=p.id==="office"?"work":(p.id==="holiday"||p.id==="weekday")?"off":""})}
 if(!S.mig8){S.mig8=1;S.pockets.forEach(function(p){if(p.id==="weekday"&&(p.name==="Weekday budget"||p.name==="উইকডে বাজেট")){p.name=S.lang==="bn"?"ছুটির দিনের বাজেট":"Holiday budget";p.icon="🌴"}})}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert("Storage full")}render()}
 if(navigator.storage&&navigator.storage.persist){navigator.storage.persist()}
@@ -716,12 +743,30 @@ function animNum(el,to,key){
   var t0=0,D=480;function f(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/D),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(f);else el.textContent=fmt(to)}
   requestAnimationFrame(f);
 }
-function wallets(){return[{id:"main",name:t("myMoney"),icon:"🏠"}].concat(S.pockets)}
+var GOVH={"2026-12-16":["Victory Day","বিজয় দিবস"],"2026-12-25":["Christmas","বড়দিন"],"2027-01-24":["Shab-e-Barat","শবে বরাত"],"2027-02-21":["Shaheed Day","শহীদ দিবস"],"2027-03-05":["Jumatul Bida","জুমাতুল বিদা"],"2027-03-07":["Shab-e-Qadr","শবে কদর"],"2027-03-08":["Eid-ul-Fitr holiday","ঈদুল ফিতরের ছুটি"],"2027-03-09":["Eid-ul-Fitr holiday","ঈদুল ফিতরের ছুটি"],"2027-03-10":["Eid-ul-Fitr","ঈদুল ফিতর"],"2027-03-11":["Eid-ul-Fitr holiday","ঈদুল ফিতরের ছুটি"],"2027-03-12":["Eid-ul-Fitr holiday","ঈদুল ফিতরের ছুটি"],"2027-03-26":["Independence Day","স্বাধীনতা দিবস"],"2027-04-14":["Pohela Boishakh","পহেলা বৈশাখ"],"2027-05-01":["May Day","মে দিবস"],"2027-05-15":["Eid-ul-Azha holiday","ঈদুল আজহার ছুটি"],"2027-05-16":["Eid-ul-Azha holiday","ঈদুল আজহার ছুটি"],"2027-05-17":["Eid-ul-Azha","ঈদুল আজহা"],"2027-05-18":["Eid-ul-Azha holiday","ঈদুল আজহার ছুটি"],"2027-05-19":["Eid-ul-Azha holiday","ঈদুল আজহার ছুটি"],"2027-05-20":["Eid-ul-Azha holiday · Buddha Purnima","ঈদুল আজহার ছুটি · বুদ্ধ পূর্ণিমা"],"2027-06-16":["Ashura","আশুরা"],"2027-08-05":["July Uprising Day","জুলাই গণঅভ্যুত্থান দিবস"],"2027-08-15":["Eid-e-Miladunnabi","ঈদে মিলাদুন্নবী"],"2027-08-25":["Janmashtami","জন্মাষ্টমী"],"2027-10-09":["Durga Puja (Mahanabami)","দুর্গাপূজা (মহানবমী)"],"2027-10-10":["Durga Puja (Bijoya Dashami)","দুর্গাপূজা (বিজয়া দশমী)"],"2027-11-07":["National Revolution and Solidarity Day","জাতীয় বিপ্লব ও সংহতি দিবস"],"2027-12-16":["Victory Day","বিজয় দিবস"],"2027-12-25":["Christmas","বড়দিন"]};
+function holName(ds){var h=GOVH[ds];return h?(S.lang==="bn"?h[1]:h[0]):""}
+function isHoliday(ds){var H=S.hol||{add:[],rm:[]};if(H.rm.indexOf(ds)>=0)return false;if(H.add.indexOf(ds)>=0)return true;
+  if(S.offDays.indexOf(pd(ds).getDay())>=0)return true;return S.useGov!==false&&!!GOVH[ds]}
+function dayType(){return isHoliday(today())?"off":"work"}
+function renderHol(){
+  var H=S.hol,td=today(),off=isHoliday(td);
+  $("todayType").textContent=off?"🌴 "+t("tHol"):"💼 "+t("tWork");
+  $("todayTog").textContent=off?t("makeWork"):t("makeOff");
+  $("useGov").checked=S.useGov!==false;
+  var L=[];if(S.useGov!==false)Object.keys(GOVH).forEach(function(d){if(d>=td&&H.rm.indexOf(d)<0)L.push([d,holName(d),"gov"])});
+  H.add.forEach(function(d){if(d>=td&&!L.some(function(x){return x[0]===d}))L.push([d,t("myHol"),"add"])});
+  L.sort(function(a,b){return a[0]<b[0]?-1:1});
+  $("holList").innerHTML=L.length?L.slice(0,10).map(function(x){return'<li><span class="ico sm" style="background:#14b8a622">'+(x[2]==="gov"?"🇧🇩":"🌴")+'</span><div class="li-main"><b>'+esc(x[1])+'</b><small>'+esc(niceDate(x[0])+" · "+wdName(pd(x[0]).getDay(),true))+'</small></div><button class="del" type="button" data-hol="'+x[0]+'" aria-label="Remove">×</button></li>'}).join(""):'<li class="muted">'+t("noData")+'</li>';
+}
+function wallets(){var ty=dayType(),a=S.pockets.filter(function(p){return p.use===ty}),b=S.pockets.filter(function(p){return p.use!==ty});
+  return a.concat(b).concat([{id:"main",name:t("myMoney"),icon:"🏠"}])}
+function palOf(id){if(id==="main")return PAL[0];for(var i=0;i<S.pockets.length;i++)if(S.pockets[i].id===id)return PAL[1+i%(PAL.length-1)];return PAL[1]}
+function autoPick(){var td=today();if(S.autoWalDay===td)return;S.autoWalDay=td;var p=S.pockets.filter(function(x){return x.use===dayType()})[0];S.wal=p?p.id:"main";try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function renderCards(tt){
   if(S.wal!=="main"&&!pocket(S.wal))S.wal="main";
   var W=wallets(),box=$("cards"),idx=0;
   var html=W.map(function(w,i){
-    var c=PAL[i%PAL.length],st='style="--c1:'+c[0]+';--c2:'+c[1]+';--c3:'+c[2]+'"';
+    var c=palOf(w.id),st='style="--c1:'+c[0]+';--c2:'+c[1]+';--c3:'+c[2]+'"';
     if(w.id===S.wal)idx=i;
     if(w.id==="main"){
       return'<div class="wc" data-w="main" '+st+'><div class="wtop"><span>🏠 '+esc(t("myMoney"))+'</span><img src="'+LOGO+'" alt=""></div>'+
@@ -742,9 +787,11 @@ function renderCards(tt){
   $("dots").innerHTML=W.map(function(w,i){return'<i class="'+(i===idx?'on':'')+'" data-dot="'+i+'"></i>'}).join("");
   var v=$("pkIcon").value;$("pkIcons").innerHTML=PKI.map(function(e){return'<button type="button" class="chip'+(e===v?' on':'')+'" data-pki="'+e+'"><span>'+e+'</span></button>'}).join("");
   var main=S.wal==="main";$("mainOnly").style.display=main?"":"none";$("pkOnly").style.display=main?"none":"";
-  $("sheetWal").innerHTML=W.map(function(w){return'<button type="button" data-sw="'+w.id+'" class="'+(w.id===S.wal?'on':'')+'">'+w.icon+' '+esc(w.name)+'</button>'}).join("");
+  $("sheetWal").innerHTML=W.map(function(w){var lf=w.id==="main"?tt.left:pkTotals(w.id).left;return'<button type="button" data-sw="'+w.id+'" class="'+(w.id===S.wal?'on':'')+'"><span>'+w.icon+'</span><b>'+esc(w.name)+'</b><small>'+fmt(lf)+' '+t("left")+'</small></button>'}).join("");
+  var od=$("offDays");od.innerHTML=[6,0,1,2,3,4,5].map(function(n){return'<button type="button" class="chip'+(S.offDays.indexOf(n)>=0?' on':'')+'" data-off="'+n+'">'+wdName(n,false)+'</button>'}).join("");
   if(main)return;
   var p=pocket(S.wal);
+  $("pkUse").innerHTML=[["work","useWork"],["off","useOff"],["","useNone"]].map(function(u){return'<button type="button" class="chip'+((p.use||"")===u[0]?' on':'')+'" data-use="'+u[0]+'">'+t(u[1])+'</button>'}).join("");
   $("fundTitle").textContent=t("addMoney").replace("{p}",p.name);
   var fl=S.pfund.filter(function(f){return f.w===S.wal}).sort(byDateDesc);
   $("pkList").innerHTML=fl.length?fl.map(function(f){
@@ -1025,7 +1072,7 @@ function render(){
   for(var i=0;i<els.length;i++)els[i].textContent=t(els[i].getAttribute("data-i"));
   document.title=t("appName");
   $("welcome").style.display=S.name?"none":"";
-  $("greet").textContent=greet();$("uname").textContent=S.name?S.name+" 👋":"";$("avatar").textContent=(S.name||"H").charAt(0).toUpperCase();
+  var hn=holName(today());$("greet").textContent=greet()+(hn&&isHoliday(today())?" 🌴 "+hn:"");$("uname").textContent=S.name?S.name+" 👋":"";$("avatar").textContent=(S.name||"H").charAt(0).toUpperCase();
   var lc=document.querySelectorAll("button[data-lang]");for(var q=0;q<lc.length;q++)lc[q].classList.toggle("on",lc[q].getAttribute("data-lang")===S.lang);
   var thc=document.querySelectorAll("button[data-theme]");for(var q2=0;q2<thc.length;q2++)thc[q2].classList.toggle("on",thc[q2].getAttribute("data-theme")===S.theme);
   $("qLine").placeholder=t("qPh");if(document.activeElement!==$("setName"))$("setName").value=S.name||"";
@@ -1043,7 +1090,7 @@ function render(){
   simpleList("fixList",S.fix,"fix",function(x){return fixName(x.c)},function(x){return fixC(x.c)},"-");
   simpleList("savList",S.sav,"sav",function(){return t("savedT")},function(){return["sav","","","#12a150","🏦"]});
   renderNeeds(tt.left);
-  renderLoans(tt);
+  renderLoans(tt);renderHol();
   $("bkLast").textContent=S.lastBackup?t("bkLast").replace("{d}",niceDate(dstr(new Date(S.lastBackup)))):t("bkNever");
   insights(tt);
 }
@@ -1110,6 +1157,13 @@ $("fPocket").addEventListener("submit",function(e){
   S.pockets.push({id:id,name:n,icon:$("pkIcon").value});S.wal=id;$("pkName").value="";$("fPocket").style.display="none";
   document.activeElement&&document.activeElement.blur();save();
 });
+$("todayTog").onclick=function(){var td=today(),off=isHoliday(td),H=S.hol;
+  H.add=H.add.filter(function(d){return d!==td});H.rm=H.rm.filter(function(d){return d!==td});
+  if(isHoliday(td)===off){if(off)H.rm.push(td);else H.add.push(td)}
+  S.autoWalDay=null;autoPick();$("cards").dataset.idx="";buzz();save();toast(isHoliday(td)?"🌴 "+t("tHol"):"💼 "+t("tWork"))};
+$("useGov").onchange=function(){S.useGov=this.checked;S.autoWalDay=null;autoPick();$("cards").dataset.idx="";save()};
+$("holAdd").onclick=function(){var d=$("holDate").value;if(!d)return;S.hol.rm=S.hol.rm.filter(function(x){return x!==d});if(!isHoliday(d))S.hol.add.push(d);
+  if(d===today()){S.autoWalDay=null;autoPick();$("cards").dataset.idx=""}$("holDate").value="";buzz();save()};
 $("pkRen").onclick=function(){var p=pocket(S.wal);if(!p)return;var n=prompt(t("renPocket"),p.name);if(n&&n.trim()){p.name=n.trim().slice(0,30);save()}};
 $("pkDel").onclick=function(){
   var w=S.wal;if(w==="main"||!confirm(t("delPocketQ")))return;
@@ -1159,6 +1213,9 @@ document.addEventListener("submit",function(e){
 
 /* delete + bought (one listener for everything) */
 document.addEventListener("click",function(e){
+  var hb=e.target.closest("[data-hol]");
+  if(hb){var hd=hb.getAttribute("data-hol"),ai=S.hol.add.indexOf(hd);if(ai>=0)S.hol.add.splice(ai,1);else if(S.hol.rm.indexOf(hd)<0)S.hol.rm.push(hd);
+    if(hd===today()){S.autoWalDay=null;autoPick();$("cards").dataset.idx=""}save();return}
   var b=e.target.closest(".del");
   if(b){if(!confirm(t("delQ")))return;var k=b.getAttribute("data-k"),id=b.getAttribute("data-id");
     if(k==="pay"){var lid=b.getAttribute("data-loan");S.loan.forEach(function(l){if(l.id===lid)l.pay=(l.pay||[]).filter(function(p){return p.id!==id})});save();return}
@@ -1166,6 +1223,8 @@ document.addEventListener("click",function(e){
   if(e.target.closest("#pkAddBtn")){var f=$("fPocket");f.style.display=f.style.display==="none"?"":"none";if(f.style.display==="")$("pkName").focus();return}
   if(e.target.closest("#fab")){openSheet();return}
   if(e.target.closest("#sheetBg")){closeSheet();return}
+  var ofd=e.target.closest("[data-off]");if(ofd){var n0=+ofd.getAttribute("data-off"),ix=S.offDays.indexOf(n0);if(ix>=0)S.offDays.splice(ix,1);else S.offDays.push(n0);$("cards").dataset.idx="";save();return}
+  var us=e.target.closest("[data-use]");if(us){var pp=pocket(S.wal);if(pp){pp.use=us.getAttribute("data-use");$("cards").dataset.idx="";save()}return}
   var sw=e.target.closest("[data-sw]");if(sw){S.wal=sw.getAttribute("data-sw");save();return}
   var lr=e.target.closest("[data-r]");if(lr){S.lcr=lr.getAttribute("data-r");save();return}
   var lg=e.target.closest("button[data-lang]");if(lg){S.lang=lg.getAttribute("data-lang");save();return}
@@ -1225,7 +1284,7 @@ $("bkFile").onchange=function(){
 
 /* default dates = today (also refreshed when the app is reopened on a new day) */
 var lastDay="";
-function setDates(){var d=today();if(d===lastDay)return;lastDay=d;runAuto();["eDate","iDate","xDate","sDate","lDate","fDate"].forEach(function(id){$(id).value=d});render()}
+function setDates(){var d=today();if(d===lastDay)return;lastDay=d;runAuto();autoPick();["eDate","iDate","xDate","sDate","lDate","fDate"].forEach(function(id){$(id).value=d});render()}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)setDates()});
 setDates();
 setInterval(setDates,60000);
